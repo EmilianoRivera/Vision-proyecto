@@ -185,7 +185,6 @@ class Fase2KnnApp:
             for ctx in contextos
         }
 
-        # Calcular coincidencia de la imagen de prueba contra cada archivo/imagen de entrenamiento
         ranking_archivos: list[tuple[float, dict]] = []
         for r in registros:
             dists = np.linalg.norm(X_test[:, np.newaxis, :] - r["X"][np.newaxis, :, :], axis=2)
@@ -223,7 +222,6 @@ class Fase2KnnApp:
         self.var_ganadora.set(f"Clase ganadora: {ganadora_ctx}")
         self.estado.set(f"Evaluación completada. Clase ganadora: {ganadora_ctx}")
 
-        # Visualizar puntos evaluados sobre la imagen
         self.ax.clear()
         self.ax.imshow(self.imagen_rgb)
         self.ax.scatter(
